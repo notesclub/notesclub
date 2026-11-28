@@ -79,7 +79,7 @@ defmodule Notesclub.MixProject do
       {:sobelow, "~> 0.19.0", only: [:dev, :test], runtime: false},
       {:typed_ecto_schema, "~> 0.5.0", runtime: false},
       {:mdex, "~> 0.13"},
-      {:makeup, "~> 1.0"},
+      {:makeup, "~> 1.0", override: true},
       {:makeup_elixir, "~> 1.0"},
       {:html_sanitize_ex, "~> 1.4"},
       {:html_entities, "~> 0.5"},
