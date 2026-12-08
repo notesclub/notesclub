@@ -20,7 +20,7 @@ import "phoenix_html"
 // Establish Phoenix Socket and LiveView configuration.
 import { Socket } from "phoenix"
 import { LiveSocket } from "phoenix_live_view"
-import topbar from "../vendor/topbar"
+import topbar from "topbar"
 import infiniteScroll from "./live_view_hooks/infinite_scroll";
 import mermaidDiagrams from "./live_view_hooks/mermaid_diagrams";
 import { ReturnToHook } from "./return_to_hook"
