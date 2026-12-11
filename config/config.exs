@@ -13,6 +13,8 @@ config :notesclub,
 # Configures the endpoint
 config :notesclub, NotesclubWeb.Endpoint,
   adapter: Bandit.PhoenixAdapter,
+  # Preserve the HTTP/1 header length limit used before Bandit 1.16.
+  http: [http_1_options: [max_header_length: 10_000]],
   url: [host: "localhost"],
   render_errors: [view: NotesclubWeb.ErrorView, accepts: ~w(html json), layout: false],
   pubsub_server: Notesclub.PubSub,
