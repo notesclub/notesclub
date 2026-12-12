@@ -25,7 +25,7 @@
   "fine": {:hex, :fine, "0.2.0", "71d9ff9fa69a4167cff1f6e9fd3350ab8e45d26b52f484c6d6514194b594df02", [:mix], [], "hexpm", "6f69a9e8dadbfd017b27f611b000362870683ae65f28aec904f36ec4c5058db5"},
   "floki": {:hex, :floki, "0.38.5", "5786298f62ea266f9a8e88642753a8bc99925cd1ed7a7c8e420f6965ddbc7d1f", [:mix], [], "hexpm", "c8c5b04455f01b076cd489fee7dc26b49edf9851ef61146e743f4676114bf6b0"},
   "gettext": {:hex, :gettext, "1.1.0", "8525328f1dc494a82e248dc7cee28fc97d9045312187e15a6de0017fbcb4ff0e", [:mix], [{:expo, "~> 0.5.1 or ~> 1.0", [hex: :expo, repo: "hexpm", optional: false]}], "hexpm", "c118a7102ce83e59de843f08ac1682e9290428e4135cd09fd97afc53932fc7c4"},
-  "hpax": {:hex, :hpax, "1.1.0", "782931867cc23217c68fb5f68fe1a11f5e7544c7fda82c8a7019a5df5a4a1cdf", [:mix], [], "hexpm", "0b8d0f05832f55571d65ac720f79bf8994138ffbb133209dc4685eae0ad456a8"},
+  "hpax": {:hex, :hpax, "1.1.1", "0bc15ce09488186761fc6c54d080f80e6b6c11238757c6c668f245581fa0c86e", [:mix], [], "hexpm", "0eef23a72942a8959cd77f61ba681cf1f0a5c55082414d501a89cda411a86c78"},
   "html_entities": {:hex, :html_entities, "0.5.2", "9e47e70598da7de2a9ff6af8758399251db6dbb7eebe2b013f2bbd2515895c3c", [:mix], [], "hexpm", "c53ba390403485615623b9531e97696f076ed415e8d8058b1dbaa28181f4fdcc"},
   "html_sanitize_ex": {:hex, :html_sanitize_ex, "1.5.6", "ecd88c73935a466f3f53009f4a643a231253ea382e70e37b2d13ce411ea72d66", [:mix], [{:mochiweb, "~> 2.15 or ~> 3.1", [hex: :mochiweb, repo: "hexpm", optional: false]}], "hexpm", "b7592ad4a6d8d509b84e2dd3b2e4db4ed61315da711c8d98c68d4e9546c40df4"},
   "idna": {:hex, :idna, "8.0.0", "bb8795a18aadce07dce6a3928c4fcae74ac66eaf95186b46ea11598bccc719f9", [:rebar3], [], "hexpm", "e0c5ce7846f14515af66142a55b8097d5f46d10df9235e781f168bef5622bcf9"},
