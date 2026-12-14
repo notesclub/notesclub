@@ -45,7 +45,7 @@ defmodule Notesclub.MixProject do
 
   defp core_deps do
     [
-      {:phoenix, "~> 1.8.18"},
+      {:phoenix, "~> 1.8.19"},
       {:phoenix_ecto, "~> 4.4"},
       {:ecto_sql, "~> 3.7"},
       {:postgrex, ">= 0.0.0"},
@@ -53,7 +53,7 @@ defmodule Notesclub.MixProject do
       {:phoenix_html_helpers, "~> 1.0"},
       {:phoenix_view, "~> 2.0.3"},
       {:phoenix_live_reload, "~> 1.7.0", only: :dev},
-      {:phoenix_live_view, "~> 1.2.16"},
+      {:phoenix_live_view, "~> 1.2.17"},
       {:floki, ">= 0.30.0", only: :test},
       {:phoenix_live_dashboard, "~> 0.9.1"},
       {:esbuild, "~> 0.4", runtime: Mix.env() == :dev},
@@ -71,7 +71,7 @@ defmodule Notesclub.MixProject do
       {:appsignal_phoenix, "~> 2.8.2"},
       {:faker, "~> 0.19", only: :test},
       {:lazy_html, "~> 0.1.13", only: :test},
-      {:oban, "2.24.2"},
+      {:oban, "2.24.3"},
       {:oban_web, "~> 2.13.0"},
       {:dialyxir, "~> 1.0", only: [:dev, :test], runtime: false},
       {:redirect, "~> 0.4.0"},
