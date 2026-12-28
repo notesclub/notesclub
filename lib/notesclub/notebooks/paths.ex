@@ -46,10 +46,9 @@ defmodule Notesclub.Notebooks.Paths do
   end
 
   @doc """
-  Remove .livemd from local links. E.g. ../whatever.livemd -> ../whatever
-  External links are kept. E.g. https://github.com/a/b/whatever.livemd is not replaced
+  Remove .livemd from a parent-relative notebook link, keeping its query and fragment.
   """
-  def remove_livemd_extension_from_links(text) do
-    String.replace(text, ~r/(\.\..+)\.livemd/, "\\1", global: true)
+  def remove_livemd_extension_from_link(url) do
+    String.replace(url, ~r{^(\.\./[^?#]+)\.livemd(?=[?#]|$)}, "\\1")
   end
 end

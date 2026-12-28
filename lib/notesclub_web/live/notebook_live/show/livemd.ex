@@ -14,7 +14,6 @@ defmodule NotesclubWeb.NotebookLive.Show.Livemd do
   # sobelow_skip ["XSS.Raw"]
   def render(content) do
     content
-    |> Paths.remove_livemd_extension_from_links()
     |> mdex_to_html()
     |> highlight_code_blocks()
     |> NotebookHTML.sanitize()
@@ -22,11 +21,22 @@ defmodule NotesclubWeb.NotebookLive.Show.Livemd do
   end
 
   defp mdex_to_html(content) do
-    MDEx.to_html!(content,
+    options = [
       extension: [table: true, strikethrough: true, tasklist: true, autolink: true],
       render: [unsafe: true],
       syntax_highlight: nil
-    )
+    ]
+
+    if String.contains?(content, "../") and String.contains?(content, ".livemd") do
+      content
+      |> MDEx.parse_document!(options)
+      |> MDEx.Document.update_nodes(MDEx.Link, fn link ->
+        %{link | url: Paths.remove_livemd_extension_from_link(link.url)}
+      end)
+      |> MDEx.to_html!()
+    else
+      MDEx.to_html!(content, options)
+    end
   end
 
   defp highlight_code_blocks(html) do

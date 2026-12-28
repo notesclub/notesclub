@@ -105,6 +105,22 @@ defmodule NotesclubWeb.NotebookLive.Show.LivemdTest do
            ]
   end
 
+  test "render/1 rewrites each local notebook link without changing external links or code" do
+    markdown =
+      "[One](../one.livemd) [Two](../two.livemd#part) [Remote](https://example.org/book.livemd) `../file.livemd`"
+
+    {:safe, html} = Livemd.render(markdown)
+    document = Floki.parse_fragment!(html)
+
+    assert Floki.attribute(document, "a", "href") == [
+             "../one",
+             "../two#part",
+             "https://example.org/book.livemd"
+           ]
+
+    assert Floki.text(Floki.find(document, "code")) == "../file.livemd"
+  end
+
   # DockYard-Academy has many notebooks with navigation links at the bottom
   # Example: https://notes.club/DockYard-Academy/curriculum/exercises/timer
   test "render/1 removes local .livemd links" do
