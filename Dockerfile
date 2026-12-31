@@ -8,18 +8,16 @@
 # This file is based on these images:
 #
 #   - https://hub.docker.com/r/hexpm/elixir/tags - for the build image
-#   - https://hub.docker.com/_/debian?tab=tags&page=1&name=bookworm-20261218-slim - for the release image
+#   - https://hub.docker.com/_/debian?tab=tags&page=1&name=trixie-20261218-slim - for the release image
 #   - https://pkgs.org/ - resource for finding needed packages
-#   - Ex: hexpm/elixir:1.20.5-erlang-29.2.1-debian-bookworm-20261218-slim
+#   - Ex: hexpm/elixir:1.20.5-erlang-29.2.1-debian-trixie-20261218-slim
 #
-# Keep this on bookworm (glibc 2.36) or newer: mdex_native ships a precompiled
-# x86_64-unknown-linux-gnu NIF that requires GLIBC_2.33, which bullseye (2.31)
-# does not have. On bullseye the release boots and then dies with
-# "Failed to load NIF library: ... version `GLIBC_2.33' not found".
+# Use Trixie or newer in both stages for OpenSSL 3.5 and OTP's hybrid TLS support.
+# The precompiled mdex_native NIF also requires glibc 2.33 or newer.
 ARG ELIXIR_VERSION=1.20.5
 ARG OTP_VERSION=29.2.1
-ARG BUILDER_DEBIAN_VERSION=bookworm-20261218-slim
-ARG RUNNER_DEBIAN_VERSION=bookworm-20261218-slim
+ARG BUILDER_DEBIAN_VERSION=trixie-20261218-slim
+ARG RUNNER_DEBIAN_VERSION=trixie-20261218-slim
 
 ARG BUILDER_IMAGE="hexpm/elixir:${ELIXIR_VERSION}-erlang-${OTP_VERSION}-debian-${BUILDER_DEBIAN_VERSION}"
 ARG RUNNER_IMAGE="debian:${RUNNER_DEBIAN_VERSION}"
@@ -35,8 +33,6 @@ RUN apt-get update -y && apt-get install -y build-essential git curl \
   && apt-get clean && rm -f /var/lib/apt/lists/*_*
 
 # Install Node.js and npm
-# NodeSource never published Node 16 for bookworm (it went EOL first), so this
-# has to be a currently supported major.
 RUN curl -fsSL https://deb.nodesource.com/setup_24.x | bash - \
   && apt-get -y install nodejs
 
@@ -96,7 +92,7 @@ RUN mix release
 # the compiled release and other runtime necessities
 FROM ${RUNNER_IMAGE}
 
-RUN apt-get update -y && apt-get install -y libstdc++6 openssl libncurses5 locales ca-certificates \
+RUN apt-get update -y && apt-get install -y libstdc++6 openssl libncurses6 locales ca-certificates \
   && apt-get clean && rm -f /var/lib/apt/lists/*_*
 
 # Set the locale
